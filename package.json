@@ -1,6 +1,6 @@
 {
   "name": "@ikuradon/pi-guardian",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Codex-style sandbox boundary guardian gate for pi-coding-agent.",
   "license": "MIT",
@@ -42,7 +42,7 @@
     "@anthropic-ai/sandbox-runtime": "^0.0.26"
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": ">=0.75.3"
+    "@earendil-works/pi-coding-agent": "*"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "0.75.3",
