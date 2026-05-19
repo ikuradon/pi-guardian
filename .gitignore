@@ -6,6 +6,7 @@ dist/
 coverage/
 
 # Local pi / pi-guardian runtime state
+.pi/settings.json
 .pi/guardian.json
 .pi/guardian-reviews.jsonl
 .pi/subagent-schedules/

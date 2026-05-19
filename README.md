@@ -19,7 +19,7 @@ Codex-style sandbox-boundary guardian gate for `pi-coding-agent`.
 From npm:
 
 ```bash
-pi install @ikuradon/pi-guardian
+pi install npm:@ikuradon/pi-guardian
 ```
 
 During development:

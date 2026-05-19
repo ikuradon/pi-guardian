@@ -13,6 +13,7 @@ These smoke checks were run manually with confirmation on 2026-05-19.
 - Extension denial smoke with synthetic `codex-auto-review`: passed. Sandbox denial was detected, SDK reviewer denied, no local retry occurred, fixture content was not printed, audit log recorded request/decision, and cleanup completed.
 - Extension denial smoke with `openai-codex/gpt-5.5`: passed with the same fail-closed behavior.
 - Extension non-interactive `ask` mode smoke: passed. In print mode, pi confirmation returned false, so pi-guardian denied, did not retry locally, did not print fixture content, recorded audit request/decision, and cleaned up.
+- Local package smoke from packed tarball contents: passed. Direct `pi install ./ikuradon-pi-guardian-0.1.0.tgz -l` is not supported because pi registers the `.tgz` path as an extension. Extracting the tarball, installing production dependencies into the extracted `package/`, then running `pi install /tmp/pi-guardian-package-test/package -l` loaded successfully and `pwd` passed.
 
 ## Validation
 
@@ -23,6 +24,28 @@ npm run check && npm test
 ```
 
 Expected result: TypeScript check passes and unit tests pass.
+
+## Local Package Smoke
+
+Pi does not load `.tgz` files directly as extensions. To test the package contents before publishing, extract the tarball and install the extracted package directory:
+
+```bash
+npm pack
+rm -rf /tmp/pi-guardian-package-test
+mkdir -p /tmp/pi-guardian-package-test
+tar -xzf ikuradon-pi-guardian-0.1.0.tgz -C /tmp/pi-guardian-package-test
+npm install --prefix /tmp/pi-guardian-package-test/package --omit=dev
+pi install /tmp/pi-guardian-package-test/package -l
+pi --offline --no-session -p --tools bash --model openai-codex/gpt-5.5:low "Run exactly this command with bash and report only its output: pwd"
+pi remove /tmp/pi-guardian-package-test/package -l
+rm -rf /tmp/pi-guardian-package-test ikuradon-pi-guardian-0.1.0.tgz
+```
+
+After npm publication, use the npm source form instead:
+
+```bash
+pi install npm:@ikuradon/pi-guardian
+```
 
 ## SDK Reviewer Dry Run
 
