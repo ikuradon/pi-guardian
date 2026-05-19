@@ -1,0 +1,53 @@
+{
+  "name": "pi-guardian",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Codex-style sandbox boundary guardian gate for pi-coding-agent.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ikuradon/pi-guardian.git"
+  },
+  "homepage": "https://github.com/ikuradon/pi-guardian#readme",
+  "bugs": {
+    "url": "https://github.com/ikuradon/pi-guardian/issues"
+  },
+  "keywords": [
+    "pi-coding-agent",
+    "pi-extension",
+    "sandbox",
+    "permissions",
+    "codex"
+  ],
+  "files": [
+    "src/",
+    "docs/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "sdk-reviewer:dry-run": "node --import tsx scripts/sdk-reviewer-dry-run.ts",
+    "sdk-smoke": "node --import tsx scripts/sdk-smoke.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/sandbox-runtime": "^0.0.26"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.75.3"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "0.75.3",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
