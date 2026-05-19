@@ -1,5 +1,5 @@
 {
-  "name": "pi-guardian",
+  "name": "@ikuradon/pi-guardian",
   "version": "0.1.0",
   "type": "module",
   "description": "Codex-style sandbox boundary guardian gate for pi-coding-agent.",

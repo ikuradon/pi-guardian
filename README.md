@@ -16,6 +16,12 @@ Codex-style sandbox-boundary guardian gate for `pi-coding-agent`.
 
 ## Install
 
+From npm:
+
+```bash
+pi install @ikuradon/pi-guardian
+```
+
 During development:
 
 ```bash
@@ -23,7 +29,7 @@ npm install
 pi -e ./src/index.ts
 ```
 
-This package also declares a pi extension entry in `package.json`, so after packaging it can be installed as a pi extension package.
+This package declares a pi extension entry in `package.json`.
 
 ## Configuration
 
@@ -128,4 +134,4 @@ Smoke-test history and exact manual smoke plans live in `docs/smoke-tests.md`.
 
 ## Release Status
 
-Initial release preparation is complete. `npm publish --dry-run` has passed with the expected tarball contents. Remaining steps before real publication are npm authentication and final operator confirmation for `npm publish --access public`.
+Initial release preparation is complete for `@ikuradon/pi-guardian`. `npm publish --dry-run` has passed with the expected tarball contents. Remaining step before real publication is final operator confirmation for `npm publish --access public`.
